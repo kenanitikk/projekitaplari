@@ -28,7 +28,7 @@
       links.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['calismalar', 'paketler', 'surec', 'iletisim'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  $$('.nav a[href^="#"]').forEach((a) => { const el = document.getElementById(a.getAttribute('href').slice(1)); if (el) spy.observe(el); });
 
   // Galeri: kaydırılabilir sayfalar, oklar, küçük resimler, klavye
   const track = $('#track');
