@@ -30,24 +30,24 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('.nav a[href^="#"]').forEach((a) => { const el = document.getElementById(a.getAttribute('href').slice(1)); if (el) spy.observe(el); });
 
-  // Galeri: kaydırılabilir sayfalar, oklar, küçük resimler, klavye
-  const track = $('#track');
-  if (track) {
+  // Galeri: her çalışmanın kendi kaydırılabilir sayfaları, okları, küçük resimleri
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const pad = (n) => String(n).padStart(2, '0');
+  $$('.stage').forEach((stage) => {
+    const track = $('.track', stage);
+    if (!track) return;
     const slides = $$('.slide', track);
-    const thumbs = $$('#thumbs button');
-    const cur = $('#cur'), capText = $('#capText'), bar = $('#bar');
-    const prev = $('#prev'), next = $('#next');
-    const pad = (n) => String(n).padStart(2, '0');
+    const thumbs = $$('.thumbs button', stage);
+    const cur = $('.cur', stage), capText = $('.cap-text', stage), bar = $('.bar', stage);
+    const prev = $('.prev', stage), next = $('.next-btn', stage);
     let index = 0;
 
     const go = (i) => {
-      i = Math.max(0, Math.min(slides.length - 1, i));
-      index = i;
-      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
     };
     const update = () => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      index = Math.max(0, Math.min(slides.length - 1, i));
+      index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
       cur.textContent = pad(index + 1);
       capText.textContent = slides[index].dataset.cap;
       bar.style.setProperty('--p', ((index + 1) / slides.length * 100) + '%');
@@ -68,7 +68,7 @@
     });
     addEventListener('resize', () => go(index));
     update();
-  }
+  });
 
   // Büyük görüntü
   const box = $('#lightbox');

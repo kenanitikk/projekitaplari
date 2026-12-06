@@ -6,23 +6,23 @@
    DÜZEN    : tam genişlik bantlar, 1200px içerik, ince çizgiler */
 
 :root {
-  --charcoal: #15171b;
-  --charcoal-2: #1d2026;
-  --night: #0d1422;
-  --navy: #13203a;
-  --navy-2: #1a2b4a;
-  --cream: #f6f0e5;
-  --sand: #ece3d2;
-  --paper: #fdfaf4;
-  --ink: #171a20;
-  --ink-2: #474540;
-  --muted: #77736b;
-  --line: #d8ccb6;
+  --charcoal: #121821;
+  --charcoal-2: #1a2230;
+  --night: #08152a;
+  --navy: #0e2341;
+  --navy-2: #16345c;
+  --cream: #f4efe7;
+  --sand: #e9e1d3;
+  --paper: #fbf9f5;
+  --ink: #121a27;
+  --ink-2: #3e4450;
+  --muted: #6f7079;
+  --line: #d6ccbb;
   --line-dark: rgba(236, 226, 205, .14);
-  --gold: #b8955f;
-  --gold-deep: #8c6c41;
-  --gold-soft: #dcc391;
-  --gold-grad: linear-gradient(100deg, #ecd5a3 0%, #c7a467 38%, #e4cb95 62%, #b8955f 100%);
+  --gold: #bd9752;
+  --gold-deep: #8a6a36;
+  --gold-soft: #d8bd86;
+  --gold-grad: linear-gradient(100deg, #e4cb94 0%, #c6a263 42%, #dcc18a 68%, #bd9752 100%);
   --on-dark: #f4ede1;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Noto Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -88,7 +88,7 @@ em { font-style: italic; color: var(--gold-deep); }
   transition: background .4s var(--ease), border-color .4s, color .4s;
   border-bottom: 1px solid transparent;
 }
-.top.solid { background: rgba(13, 20, 34, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-color: var(--line-dark); }
+.top.solid { background: rgba(8, 21, 42, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-color: var(--line-dark); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; max-width: none; }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .mono {
@@ -138,9 +138,9 @@ em { font-style: italic; color: var(--gold-deep); }
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(9, 15, 28, .6) 0%, rgba(9, 15, 28, 0) 24%),
-    linear-gradient(0deg, rgba(9, 15, 28, .94) 0%, rgba(11, 19, 35, .58) 40%, rgba(11, 19, 35, .04) 72%),
-    linear-gradient(90deg, rgba(9, 15, 28, .6) 0%, rgba(9, 15, 28, 0) 62%),
+    linear-gradient(180deg, rgba(6, 16, 33, .6) 0%, rgba(6, 16, 33, 0) 24%),
+    linear-gradient(0deg, rgba(6, 16, 33, .94) 0%, rgba(8, 22, 44, .58) 40%, rgba(8, 22, 44, .04) 72%),
+    linear-gradient(90deg, rgba(6, 16, 33, .6) 0%, rgba(6, 16, 33, 0) 62%),
     radial-gradient(120% 80% at 75% 35%, rgba(214, 170, 96, .10), transparent 60%);
 }
 @keyframes settle { from { transform: scale(1.07); opacity: .35; } to { transform: none; opacity: 1; } }
@@ -169,8 +169,11 @@ em { font-style: italic; color: var(--gold-deep); }
 .work-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; padding-top: clamp(64px, 8vw, 110px); border-top: 1px solid var(--line); }
 .work-head h2 { max-width: 12ch; }
 .work-head .case { text-align: right; }
-.work-head .case b { display: block; font: 500 26px/1.15 var(--serif); }
-.work-head .case i { font: italic 20px var(--serif); color: var(--gold-deep); }
+.case b { display: block; font: 500 26px/1.15 var(--serif); }
+.case i { font: italic 20px var(--serif); color: var(--gold-deep); }
+.case { margin: 0; }
+.case-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-top: clamp(96px, 12vw, 160px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); }
+.case-head .case b { font-size: clamp(26px, 3vw, 34px); }
 @media (max-width: 700px) { .work-head .case { text-align: left; } }
 
 .stage { position: relative; margin-top: clamp(36px, 5vw, 60px); }
@@ -227,8 +230,8 @@ em { font-style: italic; color: var(--gold-deep); }
 
 .next { margin-top: clamp(80px, 10vw, 130px); }
 .next .label { margin-bottom: 22px; }
-.soon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.soon article { position: relative; aspect-ratio: 16 / 10; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 24px; background: rgba(251, 248, 242, .6); border: 1px solid var(--line); }
+.soon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.soon article { position: relative; aspect-ratio: 16 / 7; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 24px; background: rgba(251, 248, 242, .6); border: 1px solid var(--line); }
 .soon article::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(217, 208, 192, .55); pointer-events: none; }
 .soon .n { font: italic 400 20px var(--serif); color: var(--gold-deep); }
 .soon b { display: block; font: 500 25px/1.1 var(--serif); color: #8d877c; }
@@ -316,7 +319,7 @@ em { font-style: italic; color: var(--gold-deep); }
 /* ── iletişim ──────────────────────────────── */
 .contact { position: relative; overflow: hidden; background: var(--night); color: var(--on-dark); }
 .contact > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; opacity: .5; }
-.contact::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--night) 0%, rgba(13, 20, 34, .5) 45%, rgba(13, 20, 34, .88) 100%); }
+.contact::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--night) 0%, rgba(8, 21, 42, .5) 45%, rgba(8, 21, 42, .88) 100%); }
 .contact .wrap { position: relative; z-index: 1; }
 .contact .label { margin-bottom: 22px; color: var(--gold-soft); }
 .contact h2 { font-size: clamp(42px, 6.4vw, 84px); max-width: 13ch; }
@@ -359,7 +362,7 @@ em { font-style: italic; color: var(--gold-deep); }
 
 /* ── dil seçici ────────────────────────────── */
 .lang { display: flex; align-items: center; gap: 2px; font-size: 11px; letter-spacing: .18em; }
-.lang a { padding: 6px 7px !important; opacity: .6; transition: opacity .3s; }
+.lang a { padding: 6px 7px !important; opacity: .78; transition: opacity .3s; }
 .lang a::after { display: none !important; }
 .lang a:hover, .lang a[aria-current="page"] { opacity: 1; color: var(--gold-soft); }
 .lang i { width: 1px; height: 12px; background: currentColor; opacity: .35; }
@@ -370,7 +373,7 @@ em { font-style: italic; color: var(--gold-deep); }
 
 /* ── büyük görsel ──────────────────────────── */
 .lightbox { border: 0; padding: 0; margin: auto; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible; }
-.lightbox::backdrop { background: rgba(9, 14, 25, .95); }
+.lightbox::backdrop { background: rgba(6, 14, 29, .95); }
 .lightbox img { max-width: 96vw; max-height: 86vh; width: auto; margin: 0 auto; }
 .lightbox .pan { overflow-x: auto; max-width: 96vw; scrollbar-width: none; }
 .lightbox .pan::-webkit-scrollbar { display: none; }
