@@ -352,6 +352,7 @@ em { font-style: italic; color: var(--gold-deep); }
 :lang(el) { font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif; }
 :lang(he) { font-family: "Noto Serif Hebrew", "Cormorant Garamond", serif; }
 :lang(fa) { font-family: "Noto Naskh Arabic", "Cormorant Garamond", serif; }
+.langs li small { display: block; margin-top: 6px; font: italic 15px/1.2 var(--serif); color: var(--gold-deep); }
 .langs li b:lang(he), .langs li b:lang(fa) { font-size: 25px; font-weight: 500; }
 @media (max-width: 860px) { .langs { grid-template-columns: 1fr; gap: 20px; } }
 @media (max-width: 520px) {
