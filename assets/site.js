@@ -20,15 +20,22 @@
   $$('.nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-  // Menüde bulunulan bölüm
+  // Menüde bulunulan bölüm: üst şeridin altındaki ilk üçte birde başlayan son bölüm
   const links = $$('.nav a[href^="#"]:not(.btn)');
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      links.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  $$('.nav a[href^="#"]').forEach((a) => { const el = document.getElementById(a.getAttribute('href').slice(1)); if (el) spy.observe(el); });
+  const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const mark = (id) => links.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + id));
+  let lock = 0;
+  const spy = () => {
+    if (Date.now() < lock) return;
+    const line = innerHeight * 0.35;
+    let id = '';
+    targets.forEach((el) => { if (el.getBoundingClientRect().top <= line) id = el.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = targets[targets.length - 1].id;
+    mark(id);
+  };
+  addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+  links.forEach((a) => a.addEventListener('click', () => { mark(a.getAttribute('href').slice(1)); lock = Date.now() + 1200; }));
+  spy();
 
   // Galeri: her çalışmanın kendi kaydırılabilir sayfaları, okları, küçük resimleri
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');

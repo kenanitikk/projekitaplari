@@ -33,7 +33,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--cream) var(--grain);
@@ -59,7 +59,9 @@ em { font-style: italic; color: var(--gold-deep); }
 .label { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-deep); margin: 0; }
 .dark .label { color: var(--gold-soft); }
 .dark { background: var(--night); color: var(--on-dark); }
-.section { padding: clamp(80px, 11vw, 150px) 0; }
+.section { --sec-pad: clamp(80px, 11vw, 150px); padding: var(--sec-pad) 0; }
+/* Menüden atlayınca başlık üst şeridin hemen altına gelsin: bölümün üst boşluğunu atla */
+.section[id] { scroll-margin-top: calc(40px - var(--sec-pad)); }
 
 /* düğmeler */
 .btn {
@@ -166,6 +168,7 @@ em { font-style: italic; color: var(--gold-deep); }
 
 /* ── çalışmalar ────────────────────────────── */
 .work { padding-top: 0; }
+.work[id] { scroll-margin-top: calc(40px - clamp(64px, 8vw, 110px)); }
 .work-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; padding-top: clamp(64px, 8vw, 110px); border-top: 1px solid var(--line); }
 .work-head h2 { max-width: 12ch; }
 .work-head .case { text-align: right; }
